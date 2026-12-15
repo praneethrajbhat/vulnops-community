@@ -1,0 +1,21 @@
+[Unit]
+Description=VulnOps Community API
+After=network.target postgresql.service vulnops-redis.service
+Requires=vulnops-redis.service
+
+[Service]
+User=vulnops
+Group=vulnops
+WorkingDirectory=/srv/vulnops/backend
+EnvironmentFile=/srv/vulnops/backend/.env
+ExecStart=/srv/vulnops/backend/.venv/bin/uvicorn app.main:app --no-proxy-headers --host 127.0.0.1 --port 8001
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/vulnops/backend/var
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

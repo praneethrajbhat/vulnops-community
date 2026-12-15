@@ -1,0 +1,813 @@
+/* ============================================================================
+   VulnOps Global Styles
+   ----------------------------------------------------------------------------
+   Design system tokens + both themes. Light is canonical, dark mirrors the
+   same component patterns with surfaces flipped and the same teal+violet
+   brand accents.
+
+   Token strategy:
+     - Same variable names in both themes; values swap at [data-theme="..."]
+     - Old variable names kept as ALIASES (backwards compat) until pages migrate
+     - Severity / MITRE tactic palettes are theme-agnostic (encode meaning)
+   ============================================================================ */
+
+
+@import "tailwindcss";
+
+
+/* ── Light Theme (canonical) ──────────────────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  /* Surfaces */
+  --color-background-primary:    #FFFFFF;
+  --color-background-secondary:  #F8FAFC;
+  --color-background-tertiary:   #F1F5F9;
+  --color-background-canvas:     #F8FAFF;
+  --color-background-app:        #FAFBFC;
+
+  --surface-app:        var(--color-background-app);
+  --surface-card:       var(--color-background-primary);
+  --surface-muted:      var(--color-background-secondary);
+  --surface-code:  #F1F5F9;
+  --surface-sunken:     var(--color-background-tertiary);
+  --surface-canvas:     var(--color-background-canvas);
+
+  /* Foreground */
+  --color-text-primary:    #0F172A;
+  --color-text-secondary:  #1E293B;
+  --color-text-tertiary:   #475569;
+  --color-text-quaternary: #64748B;
+  --color-text-muted:      #94A3B8;
+
+  --fg-1: var(--color-text-primary);
+  --fg-2: var(--color-text-secondary);
+  --fg-3: var(--color-text-muted);
+  --fg-4: #B5B5BD;
+
+  /* Borders */
+  --color-border-primary:   #CBD5E1;
+  --color-border-secondary: #E2E8F0;
+  --color-border-tertiary:  #F1F5F9;
+  --color-border-info:      #3B82F6;
+  --color-border-canvas:    #DBEAFE;
+
+  --border-1:      var(--color-border-tertiary);
+  --border-2:      var(--color-border-secondary);
+  --border-strong: var(--color-border-primary);
+
+  /* Brand (logo wordmark) — same across both themes */
+  --brand-vuln:    #1E1E22;
+  --brand-teal:    #2563EB;
+  --brand-violet:  #475569;
+  --brand-lavender:#B69FD7;
+  --brand-accent:  #3B82F6;
+
+  /* Accent (the one moment of brand color per screen) */
+  --accent-primary:    var(--brand-teal);
+  --accent-primary-bg: #EFF6FF;
+  --accent-primary-border: #BFDBFE;
+  --accent-secondary:  var(--brand-violet);
+
+  /* Status / system */
+  --status-online:   #10B981;
+  --status-offline:  #94A3B8;
+  --status-warn:     #F59E0B;
+  --status-error:    #EF4444;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger:  #EF4444;
+  --info:    #3B82F6;
+
+  /* Severity (encode meaning — same hues both themes, lightness adapts) */
+  --sev-critical-bg:    #FEF2F2;
+  --sev-critical-border:#EF4444;
+  --sev-critical-text:  #991B1B;
+  --sev-high-bg:        #FFFBEB;
+  --sev-high-border:    #F59E0B;
+  --sev-high-text:      #92400E;
+  --sev-medium-bg:      #EFF6FF;
+  --sev-medium-border:  #3B82F6;
+  --sev-medium-text:    #1E40AF;
+  --sev-low-bg:         #F0FDF4;
+  --sev-low-border:     #22C55E;
+  --sev-low-text:       #166534;
+  --sev-info-bg:        #F8FAFC;
+  --sev-info-border:    #94A3B8;
+  --sev-info-text:      #475569;
+
+  /* Likelihood pills (chain selector) */
+  --likelihood-high-bg:     #FFF0F0;
+  --likelihood-high-border: #F09595;
+  --likelihood-high-text:   #791F1F;
+  --likelihood-medium-bg:     #FFFBF0;
+  --likelihood-medium-border: #FAC775;
+  --likelihood-medium-text:   #633806;
+  --likelihood-low-bg:     #F2FAF0;
+  --likelihood-low-border: #97C459;
+  --likelihood-low-text:   #27500A;
+
+  /* CVE pill (used densely — keep distinct from severity pills) */
+  --cve-pill-bg:     #F8FAFF;
+  --cve-pill-border: #DDE3F0;
+  --cve-pill-dot:    #2563EB;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 2px rgba(20, 20, 30, 0.04);
+  --shadow-md:    0 2px 6px rgba(20, 20, 30, 0.06), 0 1px 2px rgba(20, 20, 30, 0.04);
+  --shadow-lg:    0 8px 24px rgba(20, 20, 30, 0.08), 0 2px 6px rgba(20, 20, 30, 0.04);
+  --shadow-card:  0 1px 8px rgba(59, 130, 246, 0.06), inset 0 0 0 1px rgba(59, 130, 246, 0.04);
+  --shadow-panel: -8px 0 40px rgba(0, 0, 0, 0.12);
+  --shadow-tooltip: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-glow:  0 0 0 3px rgba(37, 99, 235, 0.15);
+
+  color-scheme: light;
+}
+
+
+/* ── Dark Theme — modern slate, same teal+violet brand ────────────────────── */
+[data-theme="dark"] {
+  /* Surfaces — slate/zinc, escalating depth */
+  --color-background-primary:    #161B26;  /* card */
+  --color-background-secondary:  #1B2230;  /* muted */
+  --color-background-tertiary:   #232B3D;  /* sunken */
+  --color-background-canvas:     #131826;  /* graph canvas */
+  --color-background-app:        #0E121C;  /* app bg */
+
+  --surface-app:    var(--color-background-app);
+  --surface-card:   var(--color-background-primary);
+  --surface-code:  #0F172A;
+  --surface-muted:  var(--color-background-secondary);
+  --surface-sunken: var(--color-background-tertiary);
+  --surface-canvas: var(--color-background-canvas);
+
+  /* Foreground — inverted */
+  --color-text-primary:    #E8EDF5;
+  --color-text-secondary:  #C5CCDB;
+  --color-text-tertiary:   #8B95AB;
+  --color-text-quaternary: #6E7891;
+  --color-text-muted:      #5C6577;
+
+  --fg-1: var(--color-text-primary);
+  --fg-2: var(--color-text-secondary);
+  --fg-3: var(--color-text-muted);
+  --fg-4: #4A5163;
+
+  /* Borders — subtle on dark */
+  --color-border-primary:   #3A4358;
+  --color-border-secondary: #2A3245;
+  --color-border-tertiary:  #1F2738;
+  --color-border-info:      #3B82F6;
+  --color-border-canvas:    #1E3A5F;
+
+  --border-1:      var(--color-border-tertiary);
+  --border-2:      var(--color-border-secondary);
+  --border-strong: var(--color-border-primary);
+
+  /* Brand — identical in both themes */
+  --brand-vuln:    #E8EDF5;
+  --brand-teal:    #2563EB;
+  --brand-violet:  #475569;
+  --brand-lavender:#B69FD7;
+  --brand-accent:  #5B9DF6;
+
+  --accent-primary:    var(--brand-teal);
+  --accent-primary-bg: rgba(37, 99, 235, 0.12);
+  --accent-primary-border: rgba(37, 99, 235, 0.35);
+  --accent-secondary:  var(--brand-violet);
+
+  /* Status / system */
+  --status-online:  #10B981;
+  --status-offline: #5C6577;
+  --status-warn:    #F59E0B;
+  --status-error:   #EF4444;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger:  #EF4444;
+  --info:    #5B9DF6;
+
+  /* Severity — same hues, dark-adapted backgrounds */
+  --sev-critical-bg:    rgba(239, 68, 68, 0.12);
+  --sev-critical-border:#EF4444;
+  --sev-critical-text:  #FCA5A5;
+  --sev-high-bg:        rgba(245, 158, 11, 0.12);
+  --sev-high-border:    #F59E0B;
+  --sev-high-text:      #FCD34D;
+  --sev-medium-bg:      rgba(59, 130, 246, 0.12);
+  --sev-medium-border:  #3B82F6;
+  --sev-medium-text:    #93C5FD;
+  --sev-low-bg:         rgba(34, 197, 94, 0.12);
+  --sev-low-border:     #22C55E;
+  --sev-low-text:       #86EFAC;
+  --sev-info-bg:        rgba(148, 163, 184, 0.12);
+  --sev-info-border:    #94A3B8;
+  --sev-info-text:      #CBD5E1;
+
+  /* Likelihood */
+  --likelihood-high-bg:     rgba(240, 149, 149, 0.12);
+  --likelihood-high-border: #F09595;
+  --likelihood-high-text:   #FCA5A5;
+  --likelihood-medium-bg:     rgba(250, 199, 117, 0.12);
+  --likelihood-medium-border: #FAC775;
+  --likelihood-medium-text:   #FCD34D;
+  --likelihood-low-bg:     rgba(151, 196, 89, 0.12);
+  --likelihood-low-border: #97C459;
+  --likelihood-low-text:   #BBF7D0;
+
+  /* CVE pill */
+  --cve-pill-bg:     rgba(37, 99, 235, 0.06);
+  --cve-pill-border: #2A3245;
+  --cve-pill-dot:    #2563EB;
+
+  /* Shadows — toned down, no ambient glow, glows reserved for interaction */
+  --shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md:    0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg:    0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-card:  0 1px 0 rgba(255, 255, 255, 0.02), 0 1px 8px rgba(0, 0, 0, 0.3);
+  --shadow-panel: -12px 0 48px rgba(0, 0, 0, 0.6);
+  --shadow-tooltip: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow:  0 0 0 3px rgba(37, 99, 235, 0.25);
+
+  color-scheme: dark;
+}
+
+
+/* ============================================================================
+   BACKWARDS-COMPAT ALIASES
+   ----------------------------------------------------------------------------
+   The previous design used different variable names. Until every page is
+   migrated to the design system tokens, these aliases keep existing pages
+   rendering correctly.
+   ============================================================================ */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  /* Old surface names */
+  --bg-base:     var(--surface-app);
+  --bg-surface:  var(--surface-card);
+  --bg-elevated: var(--surface-muted);
+  --bg-overlay:  var(--surface-sunken);
+
+  /* Old text names */
+  --text-primary:   var(--fg-1);
+  --text-secondary: var(--fg-2);
+  --text-muted:     var(--fg-3);
+  --text-inverse:   var(--surface-app);
+
+  /* Old borders */
+  --border-subtle:  var(--border-1);
+  --border-default: var(--border-2);
+
+  /* Old brand vars — REMAPPED to teal+violet so old code aligns */
+  --royal-blue:    var(--brand-teal);
+  --royal-mid:     var(--brand-teal);
+  --royal-bright:  var(--brand-teal);
+  --royal-glow:    var(--accent-primary-bg);
+
+  --gold:          var(--brand-violet);
+  --gold-bright:   var(--brand-violet);
+  --gold-muted:    var(--brand-lavender);
+  --gold-glow:     rgba(71, 85, 105, 0.12);
+
+  /* Old fonts → new fonts */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body:    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+
+  --font-sans:    var(--font-body);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --header-height: 52px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --r-sm:   6px;
+  --r-md:   8px;
+  --r-lg:  12px;
+  --r-pill:9999px;
+  --r-tab: 20px;
+
+  /* Spacing (8px grid) */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
+  --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+
+  /* Type scale */
+  --fs-h1:       20px;   --lh-h1:       1.25;  --lt-h1: -0.01em;
+  --fs-h2:       16px;   --lh-h2:       1.5;
+  --fs-body:     13px;
+  --fs-mono:     12px;
+  --fs-meta:     11px;
+  --fs-overline: 10px;   --lt-overline: 0.07em;
+
+  /* Motion */
+  --dur-fast: 100ms;
+  --dur-base: 150ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ============================================================================
+   Reset & Base
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--surface-app);
+  color: var(--fg-1);
+  font-size: var(--fs-body);
+  min-height: 100%;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+  border: 2px solid var(--surface-app);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--fg-3); }
+
+
+/* ============================================================================
+   Typography utilities
+   ============================================================================ */
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+.t-h1       { font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; color: var(--fg-1); }
+.t-h2       { font-size: 16px; line-height: 1.5;  font-weight: 600; color: var(--fg-1); }
+.t-h3       { font-size: 14px; line-height: 1.4;  font-weight: 600; color: var(--fg-1); }
+.t-body     { font-size: 13px; font-weight: 400; color: var(--fg-2); }
+.t-meta     { font-size: 11px; color: var(--fg-3); }
+.t-overline { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 600; color: var(--fg-3); }
+.t-mono     { font-family: var(--font-mono); font-size: 12px; }
+
+
+/* ── Section labels ───────────────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg-2);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+}
+.section-label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--fg-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+
+/* ── Color utilities ──────────────────────────────────────────────────────── */
+.text-gold        { color: var(--brand-violet); }
+.text-gold-bright { color: var(--brand-violet); }
+.text-accent      { color: var(--accent-primary); }
+.text-muted       { color: var(--fg-3); }
+.text-secondary   { color: var(--fg-2); }
+
+.bg-surface  { background: var(--surface-card); }
+.bg-elevated { background: var(--surface-muted); }
+.bg-overlay  { background: var(--surface-sunken); }
+
+.border-subtle  { border-color: var(--border-1); }
+.border-default { border-color: var(--border-2); }
+
+
+/* ============================================================================
+   Card
+   ============================================================================ */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+.card-elevated {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--fg-1);
+  color: var(--surface-card);
+  border-color: var(--fg-1);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--fg-2);
+  border-color: var(--fg-2);
+}
+
+.btn-accent {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--brand-violet);
+  border-color: var(--brand-violet);
+}
+
+.btn-gold {
+  background: var(--brand-violet);
+  color: #FFFFFF;
+  border-color: var(--brand-violet);
+}
+.btn-gold:hover:not(:disabled) {
+  background: var(--brand-lavender);
+  border-color: var(--brand-lavender);
+  color: var(--fg-1);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg-2);
+  border: 1px solid var(--border-2);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-muted);
+  color: var(--fg-1);
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #FFFFFF;
+}
+
+
+/* ============================================================================
+   Form inputs
+   ============================================================================ */
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.input::placeholder { color: var(--fg-3); }
+.input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-glow);
+}
+.input-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+
+/* ============================================================================
+   Badges
+   ============================================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.badge-critical { background: var(--sev-critical-bg); color: var(--sev-critical-text); border-color: var(--sev-critical-border); }
+.badge-high     { background: var(--sev-high-bg);     color: var(--sev-high-text);     border-color: var(--sev-high-border); }
+.badge-medium   { background: var(--sev-medium-bg);   color: var(--sev-medium-text);   border-color: var(--sev-medium-border); }
+.badge-low      { background: var(--sev-low-bg);      color: var(--sev-low-text);      border-color: var(--sev-low-border); }
+.badge-info     { background: var(--sev-info-bg);     color: var(--sev-info-text);     border-color: var(--sev-info-border); }
+
+
+/* ============================================================================
+   Sidebar (kept for any pages still using it; layout uses topnav now)
+   ============================================================================ */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--surface-card);
+  border-right: 1px solid var(--border-2);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  color: var(--fg-2);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  margin: 0 0.5rem;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.sidebar-nav-item:hover {
+  background: var(--surface-muted);
+  color: var(--fg-1);
+}
+.sidebar-nav-item.active {
+  background: var(--accent-primary-bg);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary-border);
+}
+.sidebar-nav-item.active .nav-icon { color: var(--accent-primary); }
+
+
+/* ============================================================================
+   Stat card
+   ============================================================================ */
+.stat-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.stat-card:hover::before { opacity: 1; }
+.stat-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+
+/* ============================================================================
+   Tables
+   ============================================================================ */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+thead tr {
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border-2);
+}
+th {
+  padding: 0.625rem 1rem;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-1);
+  color: var(--fg-2);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr {
+  transition: background-color 0.1s;
+}
+tbody tr:hover td {
+  background: var(--surface-muted);
+  color: var(--fg-1);
+}
+
+
+/* ============================================================================
+   Animations
+   ============================================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-primary-bg); }
+  50%      { box-shadow: 0 0 20px 4px var(--accent-primary-bg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-in  { animation: fadeIn 0.4s ease both; }
+.animate-slide-in { animation: slideIn 0.3s ease both; }
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }
+
+
+/* ── Loading skeleton ─────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    var(--surface-sunken) 50%,
+    var(--surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border-1);
+  margin: 1rem 0;
+}
+
+
+/* ── Status dot ───────────────────────────────────────────────────────────── */
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.online  { background: var(--success); box-shadow: 0 0 6px rgba(16, 185, 129, 0.5); }
+.status-dot.offline { background: var(--fg-3); }
+.status-dot.warning { background: var(--warning); box-shadow: 0 0 6px rgba(245, 158, 11, 0.5); }
+.status-dot.error   { background: var(--danger);  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5); }
+
+
+/* ============================================================================
+   Pills (tactic, CVE, severity) — used densely in attack-paths and tables
+   ============================================================================ */
+.t-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--surface-muted);
+  color: var(--fg-1);
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+.t-pill::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+  flex: none;
+}
+
+.cve-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: var(--cve-pill-bg);
+  border: 1px solid var(--cve-pill-border);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+.cve-pill::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--cve-pill-dot);
+  flex: none;
+}
+
+
+/* ============================================================================
+   Terminal block (kept for scripts page compatibility)
+   ============================================================================ */
+.terminal-block {
+  background: #0E121C;
+  color: #E8EDF5;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid #1F2738;
+}
+.terminal-header {
+  background: #161B26;
+  border-bottom: 1px solid #1F2738;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8B95AB;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="light"] .terminal-block { background: #1A1F2E; color: #E8EDF5; }
+[data-theme="light"] .terminal-header { background: #242938; border-color: rgba(255, 255, 255, 0.08); }
+
+.terminal-table tr,
+.terminal-table tr:hover,
+.terminal-table tbody tr:hover td {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+/* Force native select elements to respect theme, not OS dark mode */
+select, select option {
+  background-color: var(--surface-app) !important;
+  color: var(--fg-1) !important;
+}

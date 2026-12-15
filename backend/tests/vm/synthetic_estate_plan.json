@@ -1,0 +1,90 @@
+{
+  "estates": [
+    {
+      "code": "APPS",
+      "name": "Application Services",
+      "color": "#7c3aed",
+      "sort_order": 0,
+      "asset_owner_tags": [],
+      "filename_hints": [
+        "apps"
+      ]
+    },
+    {
+      "code": "OPS",
+      "name": "Systems Operations",
+      "color": "#2563eb",
+      "sort_order": 1,
+      "asset_owner_tags": [
+        "OPS"
+      ],
+      "filename_hints": [
+        "ops",
+        "systems",
+        "systems operations"
+      ]
+    },
+    {
+      "code": "RND",
+      "name": "Research Division",
+      "color": "#059669",
+      "sort_order": 2,
+      "asset_owner_tags": [
+        "RNDLAB",
+        "RND/West/Lab",
+        "DEPTX",
+        "DEPTY",
+        "West",
+        "LAB"
+      ],
+      "filename_hints": [
+        "rnd",
+        "research"
+      ]
+    },
+    {
+      "code": "CORP",
+      "name": "Field Operations",
+      "color": "#d97706",
+      "sort_order": 3,
+      "asset_owner_tags": [
+        "Bus"
+      ],
+      "filename_hints": [
+        "corp",
+        "field"
+      ]
+    },
+    {
+      "code": "CORPX",
+      "name": "Field Operations Edge",
+      "color": "#dc2626",
+      "sort_order": 4,
+      "asset_owner_tags": [],
+      "filename_hints": [
+        "corpx",
+        "edge"
+      ]
+    }
+  ],
+  "tracker_labels": {
+    "apps": "APPS",
+    "corpx": "CORPX",
+    "field": "CORP",
+    "corp": "CORP",
+    "research": "RND",
+    "rnd": "RND",
+    "systems": "OPS",
+    "ops": "OPS",
+    "systems operations": "OPS"
+  },
+  "settings": {
+    "client_it_desktop_estates": [
+      "OPS",
+      "RND",
+      "CORP",
+      "CORPX"
+    ],
+    "remediation_label": "Aster Kite"
+  }
+}

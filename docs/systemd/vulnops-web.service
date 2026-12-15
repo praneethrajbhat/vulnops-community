@@ -1,0 +1,21 @@
+[Unit]
+Description=VulnOps Community web application
+After=vulnops-api.service
+
+[Service]
+User=vulnops
+Group=vulnops
+WorkingDirectory=/srv/vulnops/frontend
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/npm run start -- --hostname 127.0.0.1 --port 3001
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/vulnops/frontend/.next
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

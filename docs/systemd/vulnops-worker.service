@@ -1,0 +1,21 @@
+[Unit]
+Description=VulnOps Community worker
+After=postgresql.service vulnops-redis.service
+Requires=vulnops-redis.service
+
+[Service]
+User=vulnops
+Group=vulnops
+WorkingDirectory=/srv/vulnops/backend
+EnvironmentFile=/srv/vulnops/backend/.env
+ExecStart=/srv/vulnops/backend/.venv/bin/celery -A app.celery_app:celery worker --loglevel=INFO --concurrency=2
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/vulnops/backend/var
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

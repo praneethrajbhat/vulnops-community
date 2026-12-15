@@ -1,0 +1,21 @@
+[Unit]
+Description=VulnOps Community Redis
+After=local-fs.target
+
+[Service]
+User=vulnops
+Group=vulnops
+RuntimeDirectory=vulnops-redis
+RuntimeDirectoryMode=0700
+StateDirectory=vulnops-redis
+StateDirectoryMode=0700
+ExecStart=/usr/bin/redis-server --port 0 --unixsocket /run/vulnops-redis/redis.sock --unixsocketperm 700 --dir /var/lib/vulnops-redis --appendonly yes
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
